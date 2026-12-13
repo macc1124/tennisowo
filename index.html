@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TENNISOWO – Klub Tenisowy</title>
+<style>
+  :root { --clay:#c8643b; --clay-dark:#9c4524; --line:#fff8ef; --green:#2f5d3a; --cream:#fbf4ea; --ink:#2b211c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+  a { color:inherit; }
+  nav { position:sticky; top:0; z-index:10; background:var(--green); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:14px 6vw; }
+  nav .logo { font-weight:900; letter-spacing:2px; font-size:1.3rem; }
+  nav .logo span { color:#d9f45a; }
+  nav ul { list-style:none; display:flex; gap:22px; flex-wrap:wrap; }
+  nav a { text-decoration:none; font-weight:600; }
+  nav a:hover { color:#d9f45a; }
+  header { position:relative; min-height:80vh; display:flex; align-items:center; padding:0 6vw; color:#fff; overflow:hidden; }
+  header img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 45%; z-index:-1; filter:brightness(.75) saturate(1.15); }
+  header h1 { font-size:clamp(2.8rem,8vw,6rem); line-height:1; font-weight:900; text-shadow:0 4px 20px rgba(0,0,0,.35); }
+  header p { font-size:1.3rem; margin:16px 0 28px; max-width:520px; text-shadow:0 2px 8px rgba(0,0,0,.4); }
+  .btn { display:inline-block; background:#d9f45a; color:var(--ink); padding:14px 30px; border-radius:40px; font-weight:800; text-decoration:none; border:none; cursor:pointer; font-size:1rem; }
+  .btn:hover { transform:translateY(-2px); }
+  section { padding:80px 6vw; }
+  #korty { padding-top:48px; padding-bottom:24px; } #cennik { padding-top:40px; } #rezerwacja { padding-top:32px; } #zarzad { padding-bottom:32px; } #kontakt { padding-top:48px; }
+  h2 { font-size:2.2rem; color:var(--clay-dark); margin-bottom:28px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .gallery figure { border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.15); background:#fff; }
+  .gallery img { display:block; width:100%; height:260px; object-fit:cover; transition:transform .4s; } .gallery figure:hover img { transform:scale(1.06); } .credits { font-size:.75rem; color:#999; margin-top:6px; }
+  .gallery figcaption { padding:12px 16px; font-weight:600; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .card { background:#fff; border-radius:16px; padding:28px; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .card h3 { margin-bottom:12px; color:var(--green); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:6px 0; border-bottom:1px dashed #e5d6c4; }
+  td:last-child { text-align:right; font-weight:700; }
+  .price { font-size:2.6rem; font-weight:900; color:var(--clay); }
+  .booking { background:var(--clay); color:#fff; }
+  .booking h2 { color:#fff; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; max-width:900px; }
+  label { display:flex; flex-direction:column; font-weight:600; gap:6px; }
+  input, select { padding:12px; border-radius:10px; border:none; font-size:1rem; }
+  #confirm { margin-top:20px; font-size:1.2rem; font-weight:700; background:rgba(255,255,255,.15); padding:16px; border-radius:12px; display:none; }
+  .board { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; }
+  .member { background:#fff; border-radius:20px; padding:24px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.1); transition:transform .3s; }
+  .member:hover { transform:rotate(-2deg) scale(1.03); }
+  .member svg { width:200px; height:200px; }
+  .member h3 { font-size:1.8rem; font-weight:900; color:var(--green); }
+  .member .role { color:var(--clay-dark); font-weight:700; margin-bottom:10px; }
+  .member p { font-size:.95rem; }
+  .map { border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.1); }
+  .map svg { display:block; width:100%; height:300px; }
+  footer { background:var(--ink); color:#ccc; text-align:center; padding:30px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🎾 TENNIS<span>OWO</span></div>
+  <ul>
+    <li><a href="#korty">Korty</a></li>
+    <li><a href="#cennik">Cennik</a></li>
+    <li><a href="#rezerwacja">Rezerwacja</a></li>
+    <li><a href="#zarzad">Zarząd</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<header>
+  <img class="bg" src="zdjecia/kort-glowny.jpg" alt="Korty ziemne w lesie nad jeziorem">
+  <div>
+    <h1>TENNISOWO</h1>
+    <p>Klub tenisowy z najpiękniejszymi kortami ziemnymi w okolicy. Czerwona mączka, zielone drzewa i zero wymówek.</p>
+    <a href="#rezerwacja" class="btn">Zarezerwuj kort →</a>
+  </div>
+</header>
+
+<section id="korty">
+  <div class="gallery">
+    <figure><img src="zdjecia/kort-zblizenie.jpg" alt="Korty z mączki wśród sosen"><figcaption>Korty ukryte wśród sosen</figcaption></figure>
+    <figure><img src="zdjecia/kort-linie.jpg" alt="Linie na mączce"><figcaption>Świeża mączka, codziennie walcowana</figcaption></figure>
+    <figure><img src="zdjecia/jezioro.jpg" alt="Jezioro przy klubie"><figcaption>Jezioro tuż obok – idealne na ochłodę po meczu</figcaption></figure>
+  </div>
+</section>
+
+<section id="cennik">
+  <h2>Godziny otwarcia i cennik</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🕗 Godziny otwarcia</h3>
+      <table>
+        <tr><td>Poniedziałek – Piątek</td><td>7:00 – 22:00</td></tr>
+        <tr><td>Sobota</td><td>8:00 – 21:00</td></tr>
+        <tr><td>Niedziela</td><td>9:00 – 20:00</td></tr>
+      </table>
+      <p style="margin-top:10px;font-size:.9rem">Sezon: kwiecień – październik</p>
+    </div>
+    <div class="card">
+      <h3>💰 Cena za godzinę</h3>
+      <div class="price">60 zł</div>
+      <p>dni robocze do 15:00</p>
+      <div class="price">80 zł</div>
+      <p>po 15:00 i w weekendy</p>
+    </div>
+    <div class="card">
+      <h3>🎁 Dodatkowo</h3>
+      <table>
+        <tr><td>Wypożyczenie rakiety</td><td>15 zł</td></tr>
+        <tr><td>Tuba piłek</td><td>25 zł</td></tr>
+        <tr><td>Trener (1h)</td><td>120 zł</td></tr>
+        <tr><td>Karnet 10h</td><td>550 zł</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="rezerwacja" class="booking">
+  <h2>Zarezerwuj termin</h2>
+  <form id="bookForm">
+    <label>Imię i nazwisko<input required name="name" placeholder="Jan Kowalski"></label>
+    <label>Telefon<input required name="phone" type="tel" placeholder="600 000 000"></label>
+    <label>Data<input required name="date" type="date" id="date"></label>
+    <label>Godzina
+      <select name="hour" required>
+        <option value="">– wybierz –</option>
+      </select>
+    </label>
+    <label>Kort
+      <select name="court"><option>Kort 1 (centralny)</option><option>Kort 2</option><option>Kort 3</option><option>Kort 4</option></select>
+    </label>
+    <label>Czas gry
+      <select name="len"><option value="1">1 godzina</option><option value="1.5">1,5 godziny</option><option value="2">2 godziny</option></select>
+    </label>
+    <div style="align-self:end"><button class="btn" type="submit">Rezerwuję! 🎾</button></div>
+  </form>
+  <div id="confirm"></div>
+</section>
+
+<section id="zarzad">
+  <h2>Zarząd klubu (czyli ci, którzy wiedzą najlepiej)</h2>
+  <div class="board">
+
+    <div class="member">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="95" fill="#f3e2c8"/>
+        <!-- headband -->
+        <ellipse cx="100" cy="115" rx="70" ry="55" fill="#5fae4a"/>
+        <rect x="32" y="72" width="136" height="16" rx="8" fill="#e0353b"/>
+        <circle cx="72" cy="95" r="22" fill="#fff"/><circle cx="128" cy="95" r="22" fill="#fff"/>
+        <circle cx="76" cy="98" r="9" fill="#222"/><circle cx="132" cy="98" r="9" fill="#222"/>
+        <path d="M60 135 Q100 170 140 135" stroke="#7a2f1f" stroke-width="6" fill="#b84a3a"/>
+        <!-- racket -->
+        <ellipse cx="172" cy="50" rx="20" ry="26" fill="none" stroke="#333" stroke-width="5" transform="rotate(25 172 50)"/>
+        <line x1="160" y1="75" x2="148" y2="100" stroke="#333" stroke-width="7"/>
+      </svg>
+      <h3>DARO</h3>
+      <div class="role">Prezes / Wielki Serwujący</div>
+      <p>Wierzy, że każdy aut to „było w linii”. Specjalność: serw z dołu, który nigdy nie wraca. Zawsze uśmiechnięty – zwłaszcza gdy przegrywa.</p>
+    </div>
+
+    <div class="member">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="95" fill="#e6efe0"/>
+        <ellipse cx="100" cy="115" rx="70" ry="55" fill="#5fae4a"/>
+        <!-- cap -->
+        <path d="M38 80 Q100 20 162 80 Z" fill="#2b6cb0"/><rect x="120" y="74" width="60" height="10" rx="5" fill="#2b6cb0"/>
+        <circle cx="72" cy="98" r="22" fill="#fff"/><circle cx="128" cy="98" r="22" fill="#fff"/>
+        <path d="M50 92 H94 M106 92 H150" stroke="#5fae4a" stroke-width="18"/>
+        <circle cx="72" cy="104" r="8" fill="#222"/><circle cx="128" cy="104" r="8" fill="#222"/>
+        <path d="M62 145 Q100 128 138 145" stroke="#7a2f1f" stroke-width="6" fill="none"/>
+        <!-- tear -->
+        <path d="M60 118 Q55 132 62 136 Q69 132 64 118Z" fill="#5bc0eb"/>
+        <circle cx="30" cy="160" r="12" fill="#d9f45a"/>
+      </svg>
+      <h3>CZARO</h3>
+      <div class="role">Wiceprezes ds. Smutnych Porażek</div>
+      <p>Przegrał 47 tie-breaków z rzędu i każdy przeżywa jak finał Wimbledonu. Twierdzi, że to wina wiatru, słońca i mączki.</p>
+    </div>
+
+    <div class="member">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="95" fill="#f6e3d8"/>
+        <ellipse cx="100" cy="115" rx="70" ry="55" fill="#5fae4a"/>
+        <!-- sunglasses -->
+        <rect x="46" y="84" width="48" height="26" rx="10" fill="#111"/><rect x="106" y="84" width="48" height="26" rx="10" fill="#111"/>
+        <line x1="94" y1="94" x2="106" y2="94" stroke="#111" stroke-width="5"/>
+        <path d="M52 90 L64 90" stroke="#fff" stroke-width="3" opacity=".6"/>
+        <path d="M70 142 Q110 150 135 132" stroke="#7a2f1f" stroke-width="6" fill="none"/>
+        <!-- trophy -->
+        <path d="M150 150 h30 v8 q0 18 -15 20 q-15 -2 -15 -20Z" fill="#f2c230"/><rect x="160" y="176" width="10" height="10" fill="#f2c230"/><rect x="152" y="186" width="26" height="6" fill="#b88a14"/>
+      </svg>
+      <h3>JARO</h3>
+      <div class="role">Skarbnik / Król Mączki</div>
+      <p>Jedyny, który kiedykolwiek coś wygrał (turniej klubowy, 3 uczestników). Nosi okulary przeciwsłoneczne nawet podczas meczów nocnych.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="kontakt">
+  <h2>Kontakt i lokalizacja</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>📍 Adres</h3>
+      <p>Klub Tenisowy TENNISOWO<br>ul. Mączkowa 15<br>62-030 Rakietowo Wielkie</p>
+      <h3 style="margin-top:18px">📞 Telefon</h3>
+      <p>+48 512 345 678</p>
+      <h3 style="margin-top:18px">✉️ E-mail</h3>
+      <p>kontakt@tennisowo.pl</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid slice" font-family="Roboto, Arial, sans-serif">
+        <!-- las (tło) -->
+        <rect width="500" height="300" fill="#c8e6c9"/>
+        <!-- łąka w lewym górnym rogu -->
+        <path d="M0 0 H70 Q60 40 95 70 Q125 95 120 125 Q70 135 0 130Z" fill="#e4efd6"/>
+        <!-- zabudowa w lewym dolnym rogu -->
+        <path d="M0 200 Q50 195 85 225 Q95 260 70 300 H0Z" fill="#f5f3ee"/>
+        <g fill="#e2ddd3"><rect x="8" y="212" width="22" height="16" rx="2"/><rect x="38" y="215" width="20" height="18" rx="2"/><rect x="12" y="240" width="26" height="16" rx="2"/><rect x="46" y="244" width="18" height="20" rx="2"/><rect x="10" y="268" width="24" height="18" rx="2"/></g>
+        <!-- jezioro w prawym dolnym rogu -->
+        <path d="M272 300 Q285 285 294 277 Q305 262 319 251 Q350 232 383 223 Q405 214 425 204 Q460 188 489 177 L500 172 V300Z" fill="#aadaff"/>
+        <!-- drogi -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M-10 150 Q90 140 150 95 Q210 50 300 42 T510 20" stroke="#f0c75e" stroke-width="12"/>
+          <path d="M-10 150 Q90 140 150 95 Q210 50 300 42 T510 20" stroke="#fde293" stroke-width="9"/>
+          <path d="M238 52 Q250 90 258 128" stroke="#dadce0" stroke-width="7"/>
+          <path d="M238 52 Q250 90 258 128" stroke="#fff" stroke-width="5"/>
+          <path d="M282 178 Q300 205 318 228 Q335 245 345 236" stroke="#8ab88a" stroke-width="1.6" stroke-dasharray="4 3"/>
+        </g>
+        <!-- budynek klubowy -->
+        <rect x="246" y="128" width="26" height="18" rx="2" fill="#dcd7cd" stroke="#c9c3b8"/>
+        <!-- 4 korty ułożone po skosie, jak na zdjęciu -->
+        <g fill="#e8a27c" stroke="#fff" stroke-width="1">
+          <rect x="166" y="196" width="18" height="36" transform="rotate(-18 175 214)"/>
+          <rect x="190" y="188" width="18" height="36" transform="rotate(-18 199 206)"/>
+          <rect x="214" y="180" width="18" height="36" transform="rotate(-18 223 198)"/>
+          <rect x="238" y="172" width="18" height="36" transform="rotate(-18 247 190)"/>
+        </g>
+        <g stroke="#fff" stroke-width=".8">
+          <line x1="166" y1="214" x2="184" y2="214" transform="rotate(-18 175 214)"/>
+          <line x1="190" y1="206" x2="208" y2="206" transform="rotate(-18 199 206)"/>
+          <line x1="214" y1="198" x2="232" y2="198" transform="rotate(-18 223 198)"/>
+          <line x1="238" y1="190" x2="256" y2="190" transform="rotate(-18 247 190)"/>
+        </g>
+        <!-- etykiety -->
+        <text x="395" y="95" font-size="11" fill="#2e7d32" font-weight="bold" text-anchor="middle" stroke="#c8e6c9" stroke-width="3" paint-order="stroke">Las Rakietowski</text>
+        <text x="385" y="268" font-size="12" fill="#1a73e8" font-style="italic" font-weight="bold" text-anchor="middle">Jezioro Sosnowe</text>
+        <text x="40" y="128" font-size="10" fill="#70757a" stroke="#fff" stroke-width="2.5" paint-order="stroke" transform="rotate(-12 40 128)">ul. Mączkowa</text>
+        <text x="8" y="205" font-size="9" fill="#70757a">Rakietowo Wielkie</text>
+        <!-- znacznik -->
+        <path d="M222 108 c-13 0 -21 9 -21 21 c0 15 21 34 21 34 s21 -19 21 -34 c0 -12 -8 -21 -21 -21Z" fill="#ea4335" stroke="#b31412" stroke-width="1"/>
+        <circle cx="222" cy="129" r="7" fill="#b31412"/>
+        <text x="196" y="124" text-anchor="end" font-size="12" font-weight="bold" fill="#c5221f" stroke="#fff" stroke-width="3" paint-order="stroke">TENNISOWO</text>
+        <text x="196" y="137" text-anchor="end" font-size="9" fill="#70757a" stroke="#fff" stroke-width="3" paint-order="stroke">Klub tenisowy · ★ 4,9</text>
+        <!-- przyciski -->
+        <g><rect x="462" y="232" width="28" height="56" rx="3" fill="#fff" stroke="#dadce0"/><text x="476" y="254" font-size="18" fill="#666" text-anchor="middle">+</text><line x1="466" y1="260" x2="486" y2="260" stroke="#e8eaed"/><text x="476" y="281" font-size="18" fill="#666" text-anchor="middle">−</text></g>
+        <text x="8" y="295" font-size="9" fill="#70757a" stroke="#f5f3ee" stroke-width="2.5" paint-order="stroke">200 m ▬▬▬</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 TENNISOWO · Gramy na mączce, żyjemy na luzie 🎾<div class="credits">Zdjęcia: Wikimedia Commons – Dietmar Rabich (CC BY-SA 4.0), Erwan Hesry (CC0)</div></footer>
+
+<script>
+  const hourSelect = document.querySelector('select[name="hour"]');
+  for (let h = 7; h <= 21; h++) hourSelect.add(new Option(h + ':00', h + ':00'));
+  const dateInput = document.getElementById('date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+
+  document.getElementById('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const box = document.getElementById('confirm');
+    box.style.display = 'block';
+    box.textContent = `✅ Dziękujemy, ${f.get('name')}! Rezerwacja: ${f.get('court')}, ${f.get('date')} o ${f.get('hour')} (${f.get('len')} h). Potwierdzimy SMS-em na numer ${f.get('phone')}.`;
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
